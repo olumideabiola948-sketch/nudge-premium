@@ -1205,7 +1205,7 @@ footer {
   .orbit-two { width: 270px; height: 270px; }
   .envelope { width: 290px; height: 220px; }
   .envelope-flap { width: 290px; }
-  .invitation-card { width: 230px; left: 30px; }
+  .invitation-card { width: 230px; height: 170px; left: 30px; top: 30px; }
   .invitation-heading { font-size: 26px; }
   .wax-seal { left: 110px; }
   .heart-a { right: 8px; }
@@ -1556,22 +1556,22 @@ footer {
   animation: envelopeFloat 4s ease-in-out infinite;
   filter: drop-shadow(0 35px 28px rgba(95, 48, 69, .18));
 }
-.envelope-back,
-.envelope-front,
-.envelope-flap,
-.cinematic-letter {
+.recipient-page .envelope-back,
+.recipient-page .envelope-front,
+.recipient-page .envelope-flap,
+.recipient-page .cinematic-letter {
   position: absolute;
   left: 0;
   width: 320px;
 }
-.envelope-back {
+.recipient-page .envelope-back {
   height: 210px;
   bottom: 0;
   border-radius: 8px;
   background: #f8edf0;
   border: 1px solid #e4ccd5;
 }
-.cinematic-letter {
+.recipient-page .cinematic-letter {
   height: 190px;
   bottom: 18px;
   display: flex;
@@ -1584,19 +1584,19 @@ footer {
   transform: translateZ(20px);
   transition: transform 1s cubic-bezier(.2,.75,.25,1);
 }
-.cinematic-letter span {
+.recipient-page .cinematic-letter span {
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
-.cinematic-letter strong {
+.recipient-page .cinematic-letter strong {
   margin-top: 8px;
   color: #704159;
   font-family: "Instrument Serif", Georgia, serif;
   font-size: 34px;
   font-weight: 400;
 }
-.envelope-front {
+.recipient-page .envelope-front {
   height: 210px;
   bottom: 0;
   clip-path: polygon(0 100%, 50% 43%, 100% 100%);
@@ -1604,7 +1604,7 @@ footer {
   border-radius: 8px;
   transform: translateZ(30px);
 }
-.envelope-flap {
+.recipient-page .envelope-flap {
   height: 118px;
   top: 0;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
@@ -1614,7 +1614,7 @@ footer {
   transition: transform .8s cubic-bezier(.2,.75,.25,1), z-index 0s .4s;
   z-index: 5;
 }
-.cinematic-seal {
+.recipient-page .cinematic-seal {
   width: 54px;
   height: 54px;
   display: grid;
@@ -1630,14 +1630,14 @@ footer {
   font-family: "Instrument Serif", Georgia, serif;
   transition: opacity .35s ease, transform .55s ease;
 }
-.cinematic-envelope.is-opening .envelope-flap {
+.recipient-page .cinematic-envelope.is-opening .envelope-flap {
   transform: translateZ(36px) rotateX(180deg);
   z-index: 1;
 }
-.cinematic-envelope.is-opening .cinematic-letter {
+.recipient-page .cinematic-envelope.is-opening .cinematic-letter {
   transform: translateY(-105px) translateZ(45px);
 }
-.cinematic-envelope.is-opening .cinematic-seal {
+.recipient-page .cinematic-envelope.is-opening .cinematic-seal {
   opacity: 0;
   transform: scale(.4);
 }
@@ -1679,8 +1679,11 @@ footer {
   opacity: 1;
   transform: none;
 }
-.invitation-card {
+.recipient-page .invitation-card {
+  position: relative;
+  inset: auto;
   width: min(620px, calc(100vw - 32px));
+  height: auto;
   min-height: 650px;
   display: flex;
   flex-direction: column;
@@ -1693,16 +1696,16 @@ footer {
   text-align: center;
   backdrop-filter: blur(14px);
 }
-.invitation-card.is-revealed {
+.recipient-page .invitation-card.is-revealed {
   animation: invitationRise 1s cubic-bezier(.2,.75,.25,1) both;
 }
-.invitation-kicker {
+.recipient-page .invitation-kicker {
   color: #a66e86;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 2.5px;
 }
-.invitation-heart {
+.recipient-page .invitation-heart {
   width: 64px;
   height: 64px;
   display: grid;
@@ -1714,12 +1717,12 @@ footer {
   font-size: 29px;
   animation: recipientPulse 2.2s ease-in-out infinite;
 }
-.invitation-to {
+.recipient-page .invitation-to {
   color: #a66e86;
   font-size: 9px;
   letter-spacing: 2px;
 }
-.invitation-divider {
+.recipient-page .invitation-divider {
   width: 100%;
   display: flex;
   align-items: center;
@@ -1727,21 +1730,21 @@ footer {
   margin: 15px 0 10px;
   color: #c77d99;
 }
-.invitation-divider::before,
-.invitation-divider::after {
+.recipient-page .invitation-divider::before,
+.recipient-page .invitation-divider::after {
   content: "";
   height: 1px;
   flex: 1;
   background: #ead8df;
 }
-.sender-intro {
+.recipient-page .sender-intro {
   margin: 12px 0 8px;
   color: #9a8290;
   font-family: "Instrument Serif", Georgia, serif;
   font-size: 18px;
   font-style: italic;
 }
-.love-animation {
+.recipient-page .love-animation {
   width: min(230px, 70vw);
   height: 124px;
   display: grid;
@@ -1750,13 +1753,13 @@ footer {
   margin: 0 auto 2px;
   perspective: 700px;
 }
-.love-heart-3d {
+.recipient-page .love-heart-3d {
   width: 70px;
   overflow: visible;
   transform-style: preserve-3d;
   animation: cinematicHeart 3.2s ease-in-out infinite;
 }
-.love-orbit {
+.recipient-page .love-orbit {
   width: 136px;
   height: 48px;
   position: absolute;
@@ -1764,26 +1767,26 @@ footer {
   border-radius: 50%;
   transform-style: preserve-3d;
 }
-.love-orbit-one {
+.recipient-page .love-orbit-one {
   transform: rotateX(66deg) rotateZ(-24deg);
   animation: loveOrbit 9s linear infinite;
 }
-.love-orbit-two {
+.recipient-page .love-orbit-two {
   width: 112px;
   height: 72px;
   border-color: rgba(192, 106, 137, .2);
   transform: rotateY(64deg) rotateZ(25deg);
   animation: loveOrbitReverse 11s linear infinite;
 }
-.love-spark {
+.recipient-page .love-spark {
   position: absolute;
   color: #c97794;
   text-shadow: 0 0 12px rgba(201, 119, 148, .65);
   animation: loveSparkle 2s ease-in-out infinite;
 }
-.love-spark-one { top: 16px; left: 32px; font-size: 13px; }
-.love-spark-two { right: 28px; bottom: 20px; font-size: 17px; animation-delay: .8s; }
-.invitation-card h1 {
+.recipient-page .love-spark-one { top: 16px; left: 32px; font-size: 13px; }
+.recipient-page .love-spark-two { right: 28px; bottom: 20px; font-size: 17px; animation-delay: .8s; }
+.recipient-page .invitation-card h1 {
   max-width: 490px;
   margin: 10px 0 18px;
   color: #573647;
@@ -1793,7 +1796,7 @@ footer {
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
-.plan-idea {
+.recipient-page .plan-idea {
   max-width: 420px;
   margin: 4px 0 12px;
   padding: 13px 18px;
@@ -1801,7 +1804,7 @@ footer {
   border-radius: 12px;
   background: rgba(255, 247, 249, .9);
 }
-.plan-idea span {
+.recipient-page .plan-idea span {
   display: block;
   margin-bottom: 5px;
   color: #b17a91;
@@ -1809,16 +1812,18 @@ footer {
   font-weight: 700;
   letter-spacing: 2px;
 }
-.plan-idea strong {
+.recipient-page .plan-idea strong {
   color: #715365;
   font-family: "Instrument Serif", Georgia, serif;
   font-size: 18px;
   font-weight: 400;
 }
-.invitation-from {
+.recipient-page .invitation-from {
   margin: 12px 0 4px;
   color: #a18a94;
   font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .response-section {
   width: 100%;
@@ -1914,24 +1919,24 @@ footer {
 
 @media (max-width: 600px) {
   .cinematic-envelope,
-  .envelope-back,
-  .envelope-front,
-  .envelope-flap { width: 280px; }
-  .envelope-back,
-  .envelope-front { height: 190px; }
-  .cinematic-letter { width: 280px; }
-  .cinematic-seal { left: 113px; bottom: 52px; }
+  .recipient-page .envelope-back,
+  .recipient-page .envelope-front,
+  .recipient-page .envelope-flap { width: 280px; }
+  .recipient-page .envelope-back,
+  .recipient-page .envelope-front { height: 190px; }
+  .recipient-page .cinematic-letter { width: 280px; }
+  .recipient-page .cinematic-seal { left: 113px; bottom: 52px; }
   .opening-screen { min-height: 520px; }
   .opening-screen h1 { font-size: 44px; }
-  .invitation-card { min-height: 620px; padding: 34px 20px 28px; }
-  .invitation-card h1 { font-size: 38px; }
-  .love-animation { height: 108px; }
-  .love-heart-3d { width: 62px; }
+  .recipient-page .invitation-card { min-height: 620px; padding: 34px 20px 28px; }
+  .recipient-page .invitation-card h1 { font-size: 38px; }
+  .recipient-page .love-animation { height: 108px; }
+  .recipient-page .love-heart-3d { width: 62px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .love-heart-3d,
-  .love-orbit,
-  .love-spark {
+  .recipient-page .love-heart-3d,
+  .recipient-page .love-orbit,
+  .recipient-page .love-spark {
     animation: none !important;
   }
 }

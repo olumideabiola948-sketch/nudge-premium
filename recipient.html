@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#521c35">
+  <title>Your Nudge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="recipient-page">
+  <div class="cinematic-grain" aria-hidden="true"></div>
+  <div class="recipient-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="recipient-hearts" aria-hidden="true">
+    <span>♥</span><span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span>
+  </div>
+
+  <header class="recipient-header">
+    <a class="wordmark" href="index.html" aria-label="NUDGE home">
+      <span class="wordmark-mark">N</span>
+      <span>NUDGE</span>
+    </a>
+  </header>
+
+  <main class="recipient-main">
+    <section class="opening-screen" id="opening-screen">
+      <p class="opening-kicker">A LITTLE SOMETHING JUST FOR YOU</p>
+      <div class="cinematic-envelope" id="cinematic-envelope" aria-hidden="true">
+        <div class="envelope-shadow"></div>
+        <div class="envelope-back"></div>
+        <div class="cinematic-letter">
+          <span>For</span>
+          <strong id="envelope-recipient">you</strong>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="cinematic-seal">N</div>
+      </div>
+      <h1>Someone has a little<br><em>something for you...</em></h1>
+      <button class="open-surprise" id="open-surprise" type="button">
+        Open your surprise <span>↗</span>
+      </button>
+    </section>
+
+    <section class="invitation-reveal" id="invitation-reveal" hidden>
+      <article class="invitation-card" id="invitation-card">
+        <p class="invitation-kicker">A PERSONAL NUDGE</p>
+        <div class="invitation-heart" aria-hidden="true">♥</div>
+        <p class="invitation-to">FOR <strong id="recipient-name">YOU</strong></p>
+        <div class="invitation-divider"><span>♡</span></div>
+        <p class="sender-intro">Hey, there's something I've been wanting to tell you...</p>
+        <h1 id="recipient-message">Would you go out with me?</h1>
+        <div class="plan-idea" id="plan-idea" hidden>
+          <span>THE IDEA</span>
+          <strong id="plan-text"></strong>
+        </div>
+        <p class="invitation-from">With a little courage, <strong id="sender-name">Someone</strong></p>
+
+        <div class="response-section" id="response-section">
+          <p>How does that sound?</p>
+          <div class="recipient-actions">
+            <button class="recipient-yes" type="button" data-answer="yes">I'd love to! ♥</button>
+            <button class="recipient-talk" type="button" data-answer="talk">Let's talk about it</button>
+            <button class="recipient-no" type="button" data-answer="maybe">Maybe another time</button>
+          </div>
+        </div>
+
+        <div class="recipient-result" id="recipient-result" hidden>
+          <div class="recipient-result-icon" id="recipient-result-icon">♥</div>
+          <h2 id="recipient-result-title">Your reply has been sent</h2>
+          <p id="recipient-result-copy">They will be happy to hear from you.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const nudgeId = params.get('id') || '';
+    const recipientName = (params.get('to') || 'you').trim();
+    const senderName = (params.get('from') || 'Someone').trim();
+    const message = (params.get('message') || 'Someone has a little invitation for you.').trim();
+    const plan = (params.get('plan') || '').trim();
+    const theme = ['romantic', 'minimal', 'playful', 'elegant'].includes(params.get('theme'))
+      ? params.get('theme')
+      : 'romantic';
+    const expiresAt = Number(params.get('expires') || 0);
+
+    document.querySelector('#envelope-recipient').textContent = recipientName;
+    document.querySelector('#recipient-name').textContent = recipientName;
+    document.querySelector('#sender-name').textContent = senderName;
+    document.querySelector('#recipient-message').textContent = message;
+    document.querySelector('#invitation-card').classList.add(`recipient-theme-${theme}`);
+    document.title = `A little Nudge for ${recipientName}`;
+
+    if (plan) {
+      document.querySelector('#plan-text').textContent = plan;
+      document.querySelector('#plan-idea').hidden = false;
+    }
+
+    if (expiresAt && Date.now() > expiresAt) {
+      document.querySelector('#opening-screen').innerHTML =
+        '<div class="expired-state"><div>♡</div><h1>This moment has passed</h1><p>This invitation is no longer available.</p><a class="open-surprise" href="index.html">Create a Nudge</a></div>';
+    }
+
+    const openingScreen = document.querySelector('#opening-screen');
+    const invitationReveal = document.querySelector('#invitation-reveal');
+    const envelope = document.querySelector('#cinematic-envelope');
+
+    document.querySelector('#open-surprise').addEventListener('click', () => {
+      envelope.classList.add('is-opening');
+      openingScreen.classList.add('is-leaving');
+      window.setTimeout(() => {
+        openingScreen.hidden = true;
+        invitationReveal.hidden = false;
+        invitationReveal.classList.add('is-visible');
+        document.querySelector('#invitation-card').classList.add('is-revealed');
+      }, 850);
+    });
+
+    const responseSection = document.querySelector('#response-section');
+    const result = document.querySelector('#recipient-result');
+    const resultIcon = document.querySelector('#recipient-result-icon');
+    const resultTitle = document.querySelector('#recipient-result-title');
+    const resultCopy = document.querySelector('#recipient-result-copy');
+
+    function showResult(answer) {
+      responseSection.hidden = true;
+      result.hidden = false;
+      const copy = {
+        yes: ['♥', 'They’ll be so happy', 'You said you’d love to. This moment just got warmer.'],
+        talk: ['♡', 'Let the conversation begin', 'You’re open to talking about it.'],
+        maybe: ['♡', 'Thank you for being honest', 'You said maybe another time.']
+      }[answer];
+      resultIcon.textContent = copy[0];
+      resultTitle.textContent = copy[1];
+      resultCopy.textContent = copy[2];
+    }
+
+    try {
+      const savedReply = localStorage.getItem(`nudgeReply:${nudgeId}`);
+      if (savedReply) {
+        window.setTimeout(() => showResult(savedReply), 50);
+      }
+    } catch (_) {}
+
+    document.querySelectorAll('[data-answer]').forEach(button => {
+      button.addEventListener('click', () => {
+        const answer = button.dataset.answer;
+        try {
+          localStorage.setItem(`nudgeReply:${nudgeId}`, answer);
+          localStorage.setItem(`nudge:${nudgeId}:reply`, JSON.stringify({
+            answer,
+            recipient: recipientName,
+            sender: senderName,
+            repliedAt: new Date().toISOString()
+          }));
+        } catch (_) {}
+        showResult(answer);
+      });
+    });
+  </script>
+</body>
+</html>

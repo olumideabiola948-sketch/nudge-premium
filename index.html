@@ -190,10 +190,14 @@
       <div class="creator-layout">
         <form class="creator-panel reveal" id="nudge-form">
           <div class="panel-title"><span>01</span><h3>Your invitation</h3></div>
+          <label for="sender">Your name</label>
+          <input id="sender" name="sender" value="Alex" required>
           <label for="recipient">Who is it for?</label>
           <input id="recipient" name="recipient" value="Jamie" required>
           <label for="message">What would you like to say?</label>
           <textarea id="message" name="message" maxlength="180" required>I’ve been wanting to ask you. Would you go out with me?</textarea>
+          <label for="date-idea">Plan or date idea <span>(optional)</span></label>
+          <input id="date-idea" name="date-idea" maxlength="120" value="" placeholder="Dinner Friday at 7:30">
 
           <div class="panel-title style-title"><span>02</span><h3>Choose a feeling</h3></div>
           <div class="theme-options">
@@ -322,8 +326,10 @@
     });
 
     const form = document.querySelector('#nudge-form');
+    const sender = document.querySelector('#sender');
     const recipient = document.querySelector('#recipient');
     const message = document.querySelector('#message');
+    const dateIdea = document.querySelector('#date-idea');
     const preview = document.querySelector('#live-preview');
     const themeButtons = document.querySelectorAll('.theme-option');
 
@@ -344,7 +350,29 @@
       event.preventDefault();
       const result = document.querySelector('#share-result');
       const link = document.querySelector('#share-link');
-      link.value = `${location.origin}${location.pathname}#nudge-${encodeURIComponent(recipient.value.trim())}`;
+      const activeTheme = document.querySelector('.theme-option.style-active');
+      const nudgeId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      const params = new URLSearchParams({
+        id: nudgeId,
+        from: sender.value.trim(),
+        to: recipient.value.trim(),
+        message: message.value.trim(),
+        plan: dateIdea.value.trim(),
+        theme: activeTheme.dataset.theme,
+        expires: String(Date.now() + (30 * 24 * 60 * 60 * 1000))
+      });
+      link.value = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}recipient.html?${params.toString()}`;
+      try {
+        localStorage.setItem(`nudge:${nudgeId}`, JSON.stringify({
+          id: nudgeId,
+          recipient: recipient.value.trim(),
+          sender: sender.value.trim(),
+          message: message.value.trim(),
+          plan: dateIdea.value.trim(),
+          theme: activeTheme.dataset.theme,
+          createdAt: new Date().toISOString()
+        }));
+      } catch (_) {}
       result.hidden = false;
       result.classList.add('is-ready');
       event.submitter.classList.add('is-sent');

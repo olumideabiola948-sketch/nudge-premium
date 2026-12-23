@@ -53,6 +53,27 @@
         <p class="invitation-to">FOR <strong id="recipient-name">YOU</strong></p>
         <div class="invitation-divider"><span>♡</span></div>
         <p class="sender-intro">Hey, there's something I've been wanting to tell you...</p>
+        <div class="love-animation" aria-hidden="true">
+          <span class="love-orbit love-orbit-one"></span>
+          <span class="love-orbit love-orbit-two"></span>
+          <span class="love-spark love-spark-one">✦</span>
+          <span class="love-spark love-spark-two">✧</span>
+          <svg class="love-heart-3d" viewBox="0 0 100 92" role="presentation">
+            <defs>
+              <linearGradient id="love-heart-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f6b6ca"/>
+                <stop offset=".52" stop-color="#d66f91"/>
+                <stop offset="1" stop-color="#98445f"/>
+              </linearGradient>
+              <filter id="love-heart-shadow" x="-40%" y="-40%" width="180%" height="190%">
+                <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#a44c6b" flood-opacity=".28"/>
+              </filter>
+            </defs>
+            <path filter="url(#love-heart-shadow)" fill="url(#love-heart-gradient)"
+              d="M50 87 12 51C-8 30 7 3 29 5c10 1 17 7 21 15C55 12 63 6 73 5c22-2 37 25 15 46Z"/>
+            <path fill="#fff" opacity=".3" d="M25 14c-8 0-13 6-14 13-1 6 2 11 6 15-1-8 3-17 11-20 5-2 10-1 14 1-3-6-9-9-17-9Z"/>
+          </svg>
+        </div>
         <h1 id="recipient-message">Would you go out with me?</h1>
         <div class="plan-idea" id="plan-idea" hidden>
           <span>THE IDEA</span>

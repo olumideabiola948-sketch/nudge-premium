@@ -1741,6 +1741,48 @@ footer {
   font-size: 18px;
   font-style: italic;
 }
+.love-animation {
+  width: min(230px, 70vw);
+  height: 124px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: 0 auto 2px;
+  perspective: 700px;
+}
+.love-heart-3d {
+  width: 70px;
+  overflow: visible;
+  transform-style: preserve-3d;
+  animation: cinematicHeart 3.2s ease-in-out infinite;
+}
+.love-orbit {
+  width: 136px;
+  height: 48px;
+  position: absolute;
+  border: 1px solid rgba(192, 106, 137, .35);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+.love-orbit-one {
+  transform: rotateX(66deg) rotateZ(-24deg);
+  animation: loveOrbit 9s linear infinite;
+}
+.love-orbit-two {
+  width: 112px;
+  height: 72px;
+  border-color: rgba(192, 106, 137, .2);
+  transform: rotateY(64deg) rotateZ(25deg);
+  animation: loveOrbitReverse 11s linear infinite;
+}
+.love-spark {
+  position: absolute;
+  color: #c97794;
+  text-shadow: 0 0 12px rgba(201, 119, 148, .65);
+  animation: loveSparkle 2s ease-in-out infinite;
+}
+.love-spark-one { top: 16px; left: 32px; font-size: 13px; }
+.love-spark-two { right: 28px; bottom: 20px; font-size: 17px; animation-delay: .8s; }
 .invitation-card h1 {
   max-width: 490px;
   margin: 10px 0 18px;
@@ -1855,6 +1897,20 @@ footer {
 @keyframes particleDrift {
   50% { transform: translate(18px, -28px) scale(1.5); opacity: .8; }
 }
+@keyframes cinematicHeart {
+  0%, 100% { transform: translateY(3px) rotateY(-12deg) rotateZ(-3deg) scale(.96); }
+  50% { transform: translateY(-7px) rotateY(12deg) rotateZ(3deg) scale(1.06); }
+}
+@keyframes loveOrbit {
+  to { transform: rotateX(66deg) rotateZ(336deg); }
+}
+@keyframes loveOrbitReverse {
+  to { transform: rotateY(64deg) rotateZ(-335deg); }
+}
+@keyframes loveSparkle {
+  0%, 100% { opacity: .42; transform: scale(.75) rotate(0); }
+  50% { opacity: 1; transform: scale(1.2) rotate(35deg); }
+}
 
 @media (max-width: 600px) {
   .cinematic-envelope,
@@ -1869,4 +1925,13 @@ footer {
   .opening-screen h1 { font-size: 44px; }
   .invitation-card { min-height: 620px; padding: 34px 20px 28px; }
   .invitation-card h1 { font-size: 38px; }
+  .love-animation { height: 108px; }
+  .love-heart-3d { width: 62px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .love-heart-3d,
+  .love-orbit,
+  .love-spark {
+    animation: none !important;
+  }
 }

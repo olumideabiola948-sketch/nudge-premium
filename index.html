@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#521c35">
+  <meta name="description" content="NUDGE makes thoughtful invitations feel effortless.">
+  <title>NUDGE — Making the first move feel effortless</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="wordmark" href="#" aria-label="NUDGE home">
+        <span class="wordmark-mark">N</span>
+        <span>NUDGE</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#experience">Experience</a>
+        <a href="#features">Features</a>
+      </div>
+      <a class="button button-small magnetic" href="#create">Send a Nudge</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span></span> For the beautifully brave</div>
+        <h1>Someone’s on<br>your mind. <em>Make a move.</em></h1>
+        <p>Turn a feeling into an invitation they’ll actually remember. Thoughtful, playful, and entirely yours.</p>
+        <div class="hero-actions">
+          <a class="button button-primary magnetic" href="#create">Send a Nudge <span>↗</span></a>
+          <a class="text-link" href="#how"><span class="play-icon">▶</span> See how it works</a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-faces"><span>AM</span><span>J</span><span>S</span></div>
+          <p><strong>A softer way to say</strong><br>“I’d like to know you.”</p>
+        </div>
+      </div>
+
+      <div class="hero-stage reveal" aria-label="Animated NUDGE invitation preview">
+        <div class="stage-glow"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="floating-heart heart-a">♥</div>
+        <div class="floating-heart heart-b">♥</div>
+        <div class="floating-heart heart-c">♡</div>
+
+        <button class="envelope" id="envelope" type="button" aria-label="Open the invitation envelope" aria-expanded="false">
+          <span class="envelope-shadow"></span>
+          <span class="envelope-back"></span>
+          <span class="invitation-card">
+            <span class="invitation-kicker">A LITTLE NOTE</span>
+            <span class="invitation-heading">Will you go out<br><em>with me?</em></span>
+            <span class="invitation-rule"></span>
+            <span class="invitation-from">FROM SOMEONE THINKING OF YOU</span>
+          </span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="wax-seal"><span>NU</span></span>
+        </button>
+
+        <div class="stage-caption">
+          <span>Made for a moment</span>
+          <strong>One small Nudge</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="brand-ribbon" aria-label="NUDGE brand qualities">
+      <div class="ribbon-track">
+        <span>Thoughtful</span><i>✦</i><span>Yours to make</span><i>✦</i><span>Private by design</span><i>✦</i>
+        <span>Thoughtful</span><i>✦</i><span>Yours to make</span><i>✦</i><span>Private by design</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="how-section section-shell" id="how">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-number">01 / 03</span>
+          <p class="eyebrow"><span></span> How it works</p>
+        </div>
+        <h2>From thought to<br><em>“yes”</em> in minutes.</h2>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card reveal">
+          <span class="step-index">01</span>
+          <div class="step-visual person-visual">
+            <div class="person-halo"></div><span class="person-heart">♥</span><div class="person-silhouette"></div>
+          </div>
+          <h3>Choose someone</h3>
+          <p>Start with one person who has been on your mind.</p>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-index">02</span>
+          <div class="step-visual letter-visual">
+            <div class="mini-letter"><span>A LITTLE NOTE</span><strong>for you</strong><i>♡</i></div>
+          </div>
+          <h3>Create the invitation</h3>
+          <p>Add your words, choose a mood, and make it unmistakably yours.</p>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-index">03</span>
+          <div class="step-visual send-visual">
+            <div class="send-ring ring-a"></div><div class="send-ring ring-b"></div><span>↗</span>
+          </div>
+          <h3>Send your Nudge</h3>
+          <p>Share a private link and let the moment unfold at their pace.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience-section" id="experience">
+      <div class="experience-copy reveal">
+        <p class="eyebrow eyebrow-light"><span></span> The invitation experience</p>
+        <h2>Less pressure.<br><em>More possibility.</em></h2>
+        <p>Create a warm, personal invitation with a message, a plan, and just enough charm.</p>
+        <ul>
+          <li><span>01</span> Personalise every word</li>
+          <li><span>02</span> Choose from beautiful styles</li>
+          <li><span>03</span> Invite a response, never demand one</li>
+        </ul>
+      </div>
+
+      <div class="experience-composition reveal">
+        <div class="experience-glow"></div>
+        <article class="experience-card back-card">
+          <span class="card-label">PRIVATE RESPONSE</span>
+          <div class="response-heart">♥</div>
+          <strong>I’d love that.</strong>
+        </article>
+        <article class="experience-card main-card">
+          <div class="main-card-head"><span>TO JAMIE</span><span>♥</span></div>
+          <h3>There’s a place I’ve<br>been wanting to take you.</h3>
+          <p>Friday evening, a small table for two, and nowhere else to be.</p>
+          <div class="main-card-foot"><span>Dinner under the lights</span><strong>7:30 PM</strong></div>
+        </article>
+        <div class="experience-tag tag-left">Playful</div>
+        <div class="experience-tag tag-right">Private</div>
+      </div>
+    </section>
+
+    <section class="features-section section-shell" id="features">
+      <div class="section-heading features-heading reveal">
+        <div>
+          <span class="section-number">02 / 03</span>
+          <p class="eyebrow"><span></span> Made with intention</p>
+        </div>
+        <h2>Every detail,<br><em>beautifully considered.</em></h2>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card feature-large reveal">
+          <div class="feature-icon">Aa</div>
+          <div><span>01</span><h3>Personalised invitations</h3><p>Write naturally. Add the details that make the moment feel real.</p></div>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">✦</div>
+          <div><span>02</span><h3>Creative templates</h3><p>A mood for every kind of connection.</p></div>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon">”</div>
+          <div><span>03</span><h3>Playful messages</h3><p>Warm words with character, never cringe.</p></div>
+        </article>
+        <article class="feature-card feature-dark reveal">
+          <div class="feature-icon">♡</div>
+          <div><span>04</span><h3>Private responses</h3><p>Only the two of you need to know.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="creator-section section-shell" id="create">
+      <div class="creator-heading reveal">
+        <p class="eyebrow"><span></span> Create your Nudge</p>
+        <h2>Make the first move<br><em>feel like you.</em></h2>
+      </div>
+
+      <div class="creator-layout">
+        <form class="creator-panel reveal" id="nudge-form">
+          <div class="panel-title"><span>01</span><h3>Your invitation</h3></div>
+          <label for="recipient">Who is it for?</label>
+          <input id="recipient" name="recipient" value="Jamie" required>
+          <label for="message">What would you like to say?</label>
+          <textarea id="message" name="message" maxlength="180" required>I’ve been wanting to ask you. Would you go out with me?</textarea>
+
+          <div class="panel-title style-title"><span>02</span><h3>Choose a feeling</h3></div>
+          <div class="theme-options">
+            <button type="button" class="theme-option style-active" data-theme="romantic" data-name="Romantic"><span>♥</span>Romantic</button>
+            <button type="button" class="theme-option" data-theme="minimal" data-name="Minimal"><span>○</span>Minimal</button>
+            <button type="button" class="theme-option" data-theme="playful" data-name="Playful"><span>✦</span>Playful</button>
+            <button type="button" class="theme-option" data-theme="elegant" data-name="Elegant"><span>♢</span>Elegant</button>
+          </div>
+
+          <button class="button button-primary generate-button magnetic" type="submit">Create my Nudge <span>↗</span></button>
+          <div class="share-result" id="share-result" hidden>
+            <strong>Your private link is ready</strong>
+            <div><input id="share-link" readonly><button id="copy-link" type="button">Copy</button></div>
+          </div>
+        </form>
+
+        <div class="preview-panel reveal">
+          <div class="preview-toolbar"><span><i></i> Live preview</span><span id="preview-theme-name">Romantic</span></div>
+          <div class="preview-stage">
+            <div class="preview-orbit"></div>
+            <article class="live-card romantic" id="live-preview">
+              <div class="live-card-top"><span>A LITTLE INVITATION</span><span>♥</span></div>
+              <h3>For <em id="preview-recipient">Jamie</em></h3>
+              <p id="preview-message">I’ve been wanting to ask you. Would you go out with me?</p>
+              <div class="live-card-rule"></div>
+              <small>NO PRESSURE. JUST A LITTLE NUDGE.</small>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-section">
+      <div class="final-aurora"></div>
+      <div class="final-content reveal">
+        <p class="eyebrow eyebrow-light"><span></span> A small nudge can change everything</p>
+        <h2>Make the first move.<br><em>It can be beautiful.</em></h2>
+        <a class="button button-ivory magnetic" href="#create">Send a Nudge <span>↗</span></a>
+      </div>
+      <div class="final-heart" aria-hidden="true">♥</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <a class="wordmark footer-wordmark" href="#"><span class="wordmark-mark">N</span><span>NUDGE</span></a>
+      <p>Making the first move feel effortless.</p>
+      <div class="footer-links"><a href="#how">How it works</a><a href="#experience">Experience</a><a href="#features">Features</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NUDGE</span><span>Made for meaningful moments</span></div>
+  </footer>
+
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      const open = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!open));
+      navLinks.classList.toggle('is-open', !open);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      navLinks.classList.remove('is-open');
+    }));
+
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+    }
+
+    const heroStage = document.querySelector('.hero-stage');
+    heroStage.addEventListener('pointermove', event => {
+      if (reducedMotion) return;
+      const rect = heroStage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      heroStage.style.setProperty('--stage-x', `${x * 9}deg`);
+      heroStage.style.setProperty('--stage-y', `${y * -9}deg`);
+    });
+    heroStage.addEventListener('pointerleave', () => {
+      heroStage.style.setProperty('--stage-x', '0deg');
+      heroStage.style.setProperty('--stage-y', '0deg');
+    });
+
+    document.querySelectorAll('.magnetic').forEach(button => {
+      button.addEventListener('pointermove', event => {
+        if (reducedMotion) return;
+        const rect = button.getBoundingClientRect();
+        const x = event.clientX - rect.left - rect.width / 2;
+        const y = event.clientY - rect.top - rect.height / 2;
+        button.style.transform = `translate(${x * 0.12}px, ${y * 0.18}px)`;
+      });
+      button.addEventListener('pointerleave', () => button.style.transform = '');
+    });
+
+    const envelope = document.querySelector('#envelope');
+    function setEnvelopeOpen(isOpen) {
+      envelope.classList.toggle('is-open', isOpen);
+      envelope.setAttribute('aria-expanded', String(isOpen));
+      envelope.setAttribute('aria-label', isOpen ? 'Close the invitation envelope' : 'Open the invitation envelope');
+    }
+
+    envelope.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') setEnvelopeOpen(true);
+    });
+    envelope.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') setEnvelopeOpen(false);
+    });
+    envelope.addEventListener('click', event => {
+      if (event.detail === 0 || !window.matchMedia('(hover: hover)').matches) {
+        setEnvelopeOpen(!envelope.classList.contains('is-open'));
+      }
+    });
+
+    const form = document.querySelector('#nudge-form');
+    const recipient = document.querySelector('#recipient');
+    const message = document.querySelector('#message');
+    const preview = document.querySelector('#live-preview');
+    const themeButtons = document.querySelectorAll('.theme-option');
+
+    recipient.addEventListener('input', () => {
+      document.querySelector('#preview-recipient').textContent = recipient.value.trim() || 'Someone';
+    });
+    message.addEventListener('input', () => {
+      document.querySelector('#preview-message').textContent = message.value;
+    });
+    themeButtons.forEach(button => button.addEventListener('click', () => {
+      themeButtons.forEach(item => item.classList.remove('style-active'));
+      button.classList.add('style-active');
+      preview.className = `live-card ${button.dataset.theme}`;
+      document.querySelector('#preview-theme-name').textContent = button.dataset.name;
+    }));
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const result = document.querySelector('#share-result');
+      const link = document.querySelector('#share-link');
+      link.value = `${location.origin}${location.pathname}#nudge-${encodeURIComponent(recipient.value.trim())}`;
+      result.hidden = false;
+      result.classList.add('is-ready');
+      event.submitter.classList.add('is-sent');
+      event.submitter.innerHTML = 'Nudge created <span>✓</span>';
+      window.setTimeout(() => result.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 220);
+    });
+
+    document.querySelector('#copy-link').addEventListener('click', async event => {
+      const link = document.querySelector('#share-link');
+      await navigator.clipboard.writeText(link.value);
+      event.currentTarget.textContent = 'Copied';
+      window.setTimeout(() => event.currentTarget.textContent = 'Copy', 1600);
+    });
+
+    const canvas = document.querySelector('#ambient-canvas');
+    const context = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * ratio;
+      canvas.height = innerHeight * ratio;
+      canvas.style.width = `${innerWidth}px`;
+      canvas.style.height = `${innerHeight}px`;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      particles = Array.from({ length: innerWidth < 700 ? 18 : 32 }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        r: Math.random() * 1.4 + .3,
+        vx: (Math.random() - .5) * .12,
+        vy: -(Math.random() * .16 + .05),
+        a: Math.random() * .18 + .04
+      }));
+    }
+
+    function drawParticles() {
+      context.clearRect(0, 0, innerWidth, innerHeight);
+      particles.forEach(particle => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        if (particle.y < -4) particle.y = innerHeight + 4;
+        if (particle.x < -4) particle.x = innerWidth + 4;
+        if (particle.x > innerWidth + 4) particle.x = -4;
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.r, 0, Math.PI * 2);
+        context.fillStyle = `rgba(220, 150, 172, ${particle.a})`;
+        context.fill();
+      });
+      if (!reducedMotion) requestAnimationFrame(drawParticles);
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    drawParticles();
+  </script>
+</body>
+</html>

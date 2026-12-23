@@ -1,0 +1,454 @@
+@keyframes recipientCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes recipientHeartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes recipientFloatingHearts {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .recipient-experience .received-page {
+    padding: 35px 15px;
+  }
+
+  .recipient-experience .received-card {
+    padding: 38px 22px;
+    border-radius: 23px;
+  }
+
+  .recipient-experience .received-card h1 {
+    font-size: 2.5rem;
+  }
+
+  .received-message {
+    font-size: 1.1rem;
+  }
+
+  .recipient-intro {
+    margin-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipient-experience *,
+  .recipient-experience *::before,
+  .recipient-experience *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =================================
+   NUDGE SIX-THEME EXPERIENCE
+================================= */
+
+.theme-heading {
+  margin-top: 25px;
+  margin-bottom: 14px;
+}
+
+.theme-heading label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.theme-heading p {
+  color: #817681;
+  font-size: 13px;
+}
+
+.style-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.theme-choice {
+  min-height: 105px;
+  padding: 16px;
+  border: 1px solid #eadfe4;
+  border-radius: 15px;
+  background: #fff;
+  color: #42323c;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.theme-choice:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(60, 30, 45, .08);
+}
+
+.theme-choice.style-active {
+  border: 2px solid #a84c70;
+  background: #fff5f8;
+  box-shadow: 0 5px 18px rgba(168, 76, 112, .12);
+}
+
+.theme-icon {
+  font-size: 23px;
+}
+
+.theme-name {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.theme-choice small {
+  color: #887985;
+  font-size: 11px;
+}
+
+/* Live preview base */
+
+.live-preview {
+  border-radius: 24px;
+  padding: 40px 28px;
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 17px;
+  transition: background .3s ease, color .3s ease;
+}
+
+.live-preview h3 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  margin: 0;
+}
+
+.live-preview p {
+  line-height: 1.8;
+  max-width: 320px;
+}
+
+.live-preview small {
+  margin-top: 5px;
+}
+
+.preview-theme-name {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .65;
+}
+
+.live-preview .card-heart {
+  font-size: 38px;
+}
+
+.live-preview .card-top,
+.live-preview .card-footer {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* Romantic */
+
+.live-preview.romantic,
+.theme-romantic .received-card {
+  background: #fff0f4;
+  color: #713d53;
+}
+
+.live-preview.romantic {
+  border: 1px solid #f1ccd8;
+}
+
+/* Minimal */
+
+.live-preview.minimal,
+.theme-minimal .received-card {
+  background: #f5f1e9;
+  color: #39352e;
+}
+
+.live-preview.minimal {
+  border: 1px solid #e3dccc;
+  border-radius: 8px;
+}
+
+.theme-minimal .received-card {
+  border-radius: 8px;
+}
+
+/* Cute */
+
+.live-preview.cute,
+.theme-cute .received-card {
+  background: #f1edff;
+  color: #66518e;
+}
+
+.live-preview.cute {
+  border: 2px dashed #c8b8ef;
+  border-radius: 30px;
+}
+
+.theme-cute .received-card {
+  border: 2px dashed #c8b8ef;
+  border-radius: 30px;
+}
+
+/* Elegant */
+
+.live-preview.elegant,
+.theme-elegant .received-card {
+  background: #34202e;
+  color: #f4dfb2;
+}
+
+.live-preview.elegant {
+  border: 2px solid #c9a86a;
+  border-radius: 8px;
+}
+
+.theme-elegant .received-card {
+  border: 2px solid #c9a86a;
+  border-radius: 8px;
+}
+
+/* Playful */
+
+.live-preview.playful,
+.theme-playful .received-card {
+  background: #fff0d9;
+  color: #8b542e;
+}
+
+.live-preview.playful {
+  border: 2px solid #f2bd76;
+  border-radius: 28px 8px 28px 8px;
+}
+
+.theme-playful .received-card {
+  border: 2px solid #f2bd76;
+  border-radius: 28px 8px 28px 8px;
+}
+
+/* Classic */
+
+.live-preview.classic,
+.theme-classic .received-card {
+  background: #f8f5ed;
+  color: #51493b;
+}
+
+.live-preview.classic {
+  border: 1px solid #c9b99b;
+  border-radius: 5px;
+}
+
+.theme-classic .received-card {
+  border: 1px solid #c9b99b;
+  border-radius: 5px;
+}
+
+/* Recipient card theme consistency */
+
+.theme-romantic .received-page,
+.theme-minimal .received-page,
+.theme-cute .received-page,
+.theme-elegant .received-page,
+.theme-playful .received-page,
+.theme-classic .received-page {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.theme-romantic .received-card,
+.theme-minimal .received-card,
+.theme-cute .received-card,
+.theme-elegant .received-card,
+.theme-playful .received-card,
+.theme-classic .received-card {
+  transition: background .3s ease, color .3s ease;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .style-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .theme-choice {
+    min-height: 100px;
+    padding: 13px;
+  }
+
+  .live-preview {
+    min-height: 340px;
+    padding: 30px 20px;
+  }
+
+  .live-preview h3 {
+    font-size: 27px;
+  }
+}
+
+/* =========================================
+   NUDGE — PREMIUM DASHBOARD
+========================================= */
+
+.premium-dashboard {
+  width: min(100% - 32px, 1050px);
+  margin: 45px auto;
+  padding-bottom: 60px;
+  color: #351b2b;
+}
+
+.premium-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 34px;
+  margin-bottom: 25px;
+  border-radius: 25px;
+  background: linear-gradient(120deg, #fff0f3, #f6edff);
+  border: 1px solid #f5dce5;
+}
+
+.premium-welcome h1 {
+  margin: 8px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: #59263f;
+}
+
+.premium-welcome p {
+  color: #806575;
+  line-height: 1.7;
+}
+
+.dashboard-welcome-icon {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background: #fff;
+  color: #bd5279;
+  font-size: 2.3rem;
+  box-shadow: 0 10px 30px rgba(110, 44, 75, 0.08);
+}
+
+.premium-panel {
+  padding: 26px;
+  margin-bottom: 22px;
+  background: #fff;
+  border: 1px solid #f1e5eb;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(70, 30, 50, 0.045);
+}
+
+.premium-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.premium-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid #f2e4eb;
+  border-radius: 18px;
+  background: #fffafd;
+}
+
+.premium-stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #fdebf1;
+  font-size: 1.4rem;
+}
+
+.premium-stat-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #927b88;
+  font-size: 0.85rem;
+}
+
+.premium-stat strong {
+  color: #51263d;
+  font-size: 1.35rem;
+}
+
+.premium-invitation-section {
+  margin-top: 28px;
+}
+
+.premium-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.premium-section-heading h2 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  color: #54253d;
+  font-size: 1.65rem;
+}
+
+.premium-invitation-card {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid #f0dce5;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff9fb, #faf5ff);
+}
+

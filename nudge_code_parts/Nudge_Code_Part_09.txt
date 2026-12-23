@@ -1,0 +1,94 @@
+  .tag-bottom {
+    left: 0;
+  }
+
+  .home-marquee {
+    gap: 12px;
+    padding: 20px 10px;
+  }
+
+  .home-marquee span {
+    font-size: 0.55rem;
+  }
+
+  .home-marquee i {
+    font-size: 0.65rem;
+  }
+
+  .home-how,
+  .home-themes,
+  .home-creator {
+    padding: 75px 7%;
+  }
+
+  .section-intro h2,
+  .themes-heading h2,
+  .creator-section-heading h2 {
+    font-size: 2.8rem;
+  }
+
+  .home-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .home-step {
+    min-height: auto;
+  }
+
+  .themes-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .home-theme-card {
+    min-height: 175px;
+    padding: 17px 10px;
+  }
+
+  .home-theme-name {
+    font-size: 1.3rem;
+  }
+
+  .home-creator-intro {
+    grid-template-columns: 1fr;
+    padding: 75px 8%;
+    gap: 35px;
+  }
+
+  .home-creator-intro h2 {
+    font-size: 3.2rem;
+  }
+
+  .home-creator-form {
+    padding: 23px 18px;
+  }
+
+  .home-preview-column .live-preview {
+    min-height: 390px;
+    padding: 30px 22px;
+  }
+
+  .home-final-cta {
+    padding: 85px 20px;
+  }
+
+  .footer-main,
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .home-footer {
+    padding: 45px 7% 25px;
+  }
+}

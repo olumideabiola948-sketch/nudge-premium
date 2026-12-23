@@ -137,9 +137,14 @@
       openingScreen.classList.add('is-leaving');
       window.setTimeout(() => {
         openingScreen.hidden = true;
+        document.body.classList.add('has-opened-invitation');
         invitationReveal.hidden = false;
         invitationReveal.classList.add('is-visible');
         document.querySelector('#invitation-card').classList.add('is-revealed');
+        document.querySelector('#recipient-message').scrollIntoView({
+          block: 'center',
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
       }, 850);
     });
 

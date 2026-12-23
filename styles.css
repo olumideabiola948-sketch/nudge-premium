@@ -1278,6 +1278,10 @@ footer {
   color: #563746;
 }
 
+.recipient-page [hidden] {
+  display: none !important;
+}
+
 .recipient-header {
   height: 82px;
   display: flex;
